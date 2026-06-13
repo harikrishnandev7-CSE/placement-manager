@@ -1,0 +1,471 @@
+/* ============================================
+   App.css - Main Stylesheet
+   Plain CSS, no frameworks, beginner-friendly
+   Organized by section for easy reading
+   ============================================ */
+
+/* ============================================
+   1. CSS VARIABLES (Custom Properties)
+   Define colors and values once, use everywhere
+   ============================================ */
+:root {
+  --primary: #4f46e5;          /* Indigo - main brand color */
+  --primary-dark: #3730a3;     /* Darker indigo for hover states */
+  --primary-light: #eef2ff;    /* Very light indigo for backgrounds */
+  --success: #16a34a;          /* Green for success messages */
+  --success-light: #dcfce7;    /* Light green background */
+  --error: #dc2626;            /* Red for error messages */
+  --error-light: #fee2e2;      /* Light red background */
+  --warning: #d97706;          /* Orange for interview status */
+  --warning-light: #fef3c7;    /* Light orange background */
+  --text-dark: #1e293b;        /* Dark text */
+  --text-medium: #475569;      /* Medium gray text */
+  --text-light: #94a3b8;       /* Light gray text */
+  --border: #e2e8f0;           /* Border color */
+  --bg-page: #f8fafc;          /* Page background */
+  --bg-white: #ffffff;         /* White backgrounds */
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+  --radius: 8px;               /* Border radius for cards */
+  --radius-sm: 4px;
+}
+
+/* ============================================
+   2. RESET & BASE STYLES
+   Remove browser default styles and set base
+   ============================================ */
+*, *::before, *::after {
+  box-sizing: border-box;  /* Makes sizing predictable */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ============================================
+   3. APP LAYOUT
+   ============================================ */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;               /* Takes remaining space so footer stays at bottom */
+  max-width: 1100px;     /* Limit width on large screens */
+  width: 100%;
+  margin: 0 auto;        /* Center horizontally */
+  padding: 24px 16px;
+}
+
+/* ============================================
+   4. HEADER
+   ============================================ */
+.app-header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.header-content h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.header-subtitle {
+  font-size: 1rem;
+  opacity: 0.85;
+  font-weight: 400;
+}
+
+/* ============================================
+   5. FORM STYLES
+   ============================================ */
+.form-container {
+  background: var(--bg-white);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.form-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--primary-light);
+}
+
+.company-form {
+  display: grid;
+  /* 2 columns on larger screens, 1 column on small screens */
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+/* Form Group = label + input pair */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-medium);
+}
+
+/* Style all inputs, textareas, and selects the same way */
+.form-group input,
+.form-group select {
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  background: var(--bg-white);
+  transition: border-color 0.2s ease; /* Smooth border color change */
+  outline: none;
+}
+
+/* When user clicks/focuses on an input */
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); /* Subtle glow effect */
+}
+
+/* The buttons row spans full width */
+.form-buttons {
+  grid-column: 1 / -1; /* Span all columns */
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+/* ============================================
+   6. BUTTON STYLES
+   ============================================ */
+.btn {
+  padding: 10px 22px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;       /* Shows hand cursor on hover */
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Primary Button - "Add Company" / "Update Company" */
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-1px); /* Slight lift on hover */
+  box-shadow: var(--shadow-md);
+}
+
+/* Secondary Button - "Cancel" */
+.btn-secondary {
+  background-color: var(--bg-white);
+  color: var(--text-medium);
+  border: 1.5px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-page);
+  border-color: var(--text-light);
+}
+
+/* Edit Button (in table) */
+.btn-edit {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid rgba(79, 70, 229, 0.2);
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+
+.btn-edit:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* Delete Button (in table) */
+.btn-delete {
+  background-color: #fee2e2;
+  color: var(--error);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+
+.btn-delete:hover {
+  background-color: var(--error);
+  color: white;
+}
+
+/* ============================================
+   7. MESSAGE / NOTIFICATION STYLES
+   ============================================ */
+.message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 20px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  /* Slide in from top animation */
+  animation: slideIn 0.3s ease;
+}
+
+.message-success {
+  background-color: var(--success-light);
+  color: var(--success);
+  border: 1px solid rgba(22, 163, 74, 0.3);
+}
+
+.message-error {
+  background-color: var(--error-light);
+  color: var(--error);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.message-icon {
+  font-size: 1.1rem;
+}
+
+/* Slide-in animation for messages */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px); /* Start slightly above */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0); /* Slide to normal position */
+  }
+}
+
+/* ============================================
+   8. TABLE STYLES
+   ============================================ */
+.table-container {
+  background: var(--bg-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  overflow: hidden; /* Keeps content within rounded corners */
+}
+
+.table-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.company-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 4px 10px;
+  border-radius: 20px; /* Pill shape */
+}
+
+/* Wrapper enables horizontal scroll on small screens */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.company-table {
+  width: 100%;
+  border-collapse: collapse; /* Remove double borders between cells */
+}
+
+/* Table Header */
+.company-table thead {
+  background-color: var(--bg-page);
+}
+
+.company-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-medium);
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap; /* Prevent header text from wrapping */
+}
+
+/* Table Rows */
+.company-table td {
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+/* Last row should not have bottom border */
+.company-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Hover effect on table rows */
+.company-table tbody tr:hover {
+  background-color: var(--bg-page);
+  transition: background-color 0.15s ease;
+}
+
+.company-name {
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.actions-cell {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ============================================
+   9. STATUS BADGE STYLES
+   Color-coded pills for different statuses
+   ============================================ */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px; /* Pill shape */
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-applied {
+  background-color: #dbeafe;
+  color: #1d4ed8; /* Blue */
+}
+
+.status-interview {
+  background-color: var(--warning-light);
+  color: var(--warning); /* Orange */
+}
+
+.status-selected {
+  background-color: var(--success-light);
+  color: var(--success); /* Green */
+}
+
+.status-rejected {
+  background-color: var(--error-light);
+  color: var(--error); /* Red */
+}
+
+/* ============================================
+   10. EMPTY STATE (when no companies added yet)
+   ============================================ */
+.empty-state {
+  text-align: center;
+  padding: 60px 24px;
+  color: var(--text-light);
+}
+
+.empty-state p {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.empty-state p:first-child {
+  font-size: 1.2rem;
+  color: var(--text-medium);
+}
+
+/* ============================================
+   11. LOADING STATE
+   ============================================ */
+.loading {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-medium);
+  font-size: 0.95rem;
+}
+
+/* ============================================
+   12. FOOTER
+   ============================================ */
+.app-footer {
+  text-align: center;
+  padding: 20px;
+  background: var(--bg-white);
+  border-top: 1px solid var(--border);
+  color: var(--text-light);
+  font-size: 0.85rem;
+  margin-top: 40px;
+}
+
+/* ============================================
+   13. RESPONSIVE DESIGN
+   Adjustments for smaller screens (phones/tablets)
+   ============================================ */
+@media (max-width: 768px) {
+  .header-content h1 {
+    font-size: 1.5rem;
+  }
+
+  .form-container {
+    padding: 20px 16px;
+  }
+
+  .company-form {
+    grid-template-columns: 1fr; /* Single column on small screens */
+  }
+
+  .form-buttons {
+    flex-direction: column; /* Stack buttons vertically */
+  }
+
+  .btn {
+    width: 100%; /* Full width buttons on mobile */
+    justify-content: center;
+  }
+
+  .table-title {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
