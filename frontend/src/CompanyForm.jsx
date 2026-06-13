@@ -8,23 +8,27 @@ import { useState, useEffect } from "react";
 // Status options available in the dropdown
 const STATUS_OPTIONS = ["Applied", "Interview", "Selected", "Rejected"];
 
+// Empty form state — defined once so we can reuse it when resetting
+const EMPTY_FORM = {
+  companyName: "",
+  role: "",
+  package: "",
+  applicationDate: "",
+  status: "Applied",
+};
+
 // ============================================
 // CompanyForm Component
 // Props received from App.jsx:
 //   - onSubmit: function to call when form is submitted
 //   - editingCompany: the company object we want to edit (null if adding)
 //   - onCancelEdit: function to cancel editing mode
+//   - message: { text, type } object to show success/error notification
 // ============================================
-function CompanyForm({ onSubmit, editingCompany, onCancelEdit }) {
+function CompanyForm({ onSubmit, editingCompany, onCancelEdit, message }) {
   // useState hook: creates a piece of state and a function to update it
   // formData holds the values of all form fields
-  const [formData, setFormData] = useState({
-    companyName: "",
-    role: "",
-    package: "",
-    applicationDate: "",
-    status: "Applied", // Default status is "Applied"
-  });
+  const [formData, setFormData] = useState(EMPTY_FORM);
 
   // useEffect hook: runs code when certain values change
   // Here, when editingCompany changes, we fill the form with that company's data
@@ -40,13 +44,7 @@ function CompanyForm({ onSubmit, editingCompany, onCancelEdit }) {
       });
     } else {
       // If we are not editing, reset the form to empty
-      setFormData({
-        companyName: "",
-        role: "",
-        package: "",
-        applicationDate: "",
-        status: "Applied",
-      });
+      setFormData(EMPTY_FORM);
     }
   }, [editingCompany]); // This effect runs whenever editingCompany changes
 
@@ -70,9 +68,15 @@ function CompanyForm({ onSubmit, editingCompany, onCancelEdit }) {
       return;
     }
 
+    // resetForm: a function we pass UP to App.jsx so it can clear the form
+    // after the backend confirms the company was added successfully
+    function resetForm() {
+      setFormData(EMPTY_FORM);
+    }
+
     // Call the onSubmit function passed from App.jsx
-    // This will either add or update the company
-    onSubmit(formData);
+    // We pass both formData AND resetForm so App can trigger the reset
+    onSubmit(formData, resetForm);
   }
 
   return (
@@ -177,6 +181,16 @@ function CompanyForm({ onSubmit, editingCompany, onCancelEdit }) {
             </button>
           )}
         </div>
+
+        {/* ✅ SUCCESS / ❌ ERROR MESSAGE
+            Appears right inside the form card, below the buttons.
+            message.text is empty by default, so nothing shows until an action happens. */}
+        {message.text && (
+          <div className={`form-message form-message-${message.type}`}>
+            <span>{message.type === "success" ? "✅" : "❌"}</span>
+            <span>{message.text}</span>
+          </div>
+        )}
       </form>
     </div>
   );
