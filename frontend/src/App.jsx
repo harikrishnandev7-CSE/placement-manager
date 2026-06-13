@@ -70,25 +70,27 @@ function App() {
 
   // ============================================
   // CREATE: Handle form submission to add a new company
+  // resetForm is a callback passed up from CompanyForm to clear its fields
   // ============================================
-  async function handleFormSubmit(formData) {
+  async function handleFormSubmit(formData, resetForm) {
     // If editingCompany is set, we are updating; otherwise adding
     if (editingCompany) {
       await handleUpdate(formData);
     } else {
-      await handleAdd(formData);
+      await handleAdd(formData, resetForm);
     }
   }
 
   // ============================================
   // ADD a new company via POST request
   // ============================================
-  async function handleAdd(formData) {
+  async function handleAdd(formData, resetForm) {
     try {
       const result = await addCompany(formData); // POST to backend
       if (result.success) {
         showMessage(result.message, "success");
-        fetchCompanies(); // Refresh the list to show new company
+        resetForm();        // Clear the form fields after successful add
+        fetchCompanies();   // Refresh the list to show new company
       } else {
         showMessage(result.message, "error");
       }
@@ -169,14 +171,12 @@ function App() {
 
       {/* ======= MAIN CONTENT ======= */}
       <main className="app-main">
-        {/* Success / Error Message - shows when message.text is not empty */}
-        <Message text={message.text} type={message.type} />
-
-        {/* The Form Component - pass down state and handler functions as props */}
+        {/* The Form Component - message is passed IN so it shows right below the buttons */}
         <CompanyForm
           onSubmit={handleFormSubmit}
           editingCompany={editingCompany}
           onCancelEdit={handleCancelEdit}
+          message={message}
         />
 
         {/* Loading indicator */}

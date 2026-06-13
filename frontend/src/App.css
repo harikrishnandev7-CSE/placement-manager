@@ -260,6 +260,36 @@ body {
   font-size: 1.1rem;
 }
 
+/* ------------------------------------------
+   In-Form Message Banner
+   Appears right below the Add/Update button
+   inside the form card itself
+   ------------------------------------------ */
+.form-message {
+  grid-column: 1 / -1;        /* Span full width in the grid layout */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-top: 4px;
+  animation: slideIn 0.3s ease; /* Smooth slide-in when it appears */
+}
+
+.form-message-success {
+  background-color: var(--success-light);
+  color: var(--success);
+  border: 1.5px solid rgba(22, 163, 74, 0.4);
+}
+
+.form-message-error {
+  background-color: var(--error-light);
+  color: var(--error);
+  border: 1.5px solid rgba(220, 38, 38, 0.4);
+}
+
 /* Slide-in animation for messages */
 @keyframes slideIn {
   from {
